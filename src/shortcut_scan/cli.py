@@ -1,4 +1,4 @@
-"""Command line: ``shortcut-scan tmax ...`` and ``shortcut-scan termgrade ...``."""
+"""Command line: ``shortcut-scan tmax ...``, ``shortcut-scan termgrade ...`` and ``shortcut-scan r2e ...``."""
 
 import argparse
 import os
@@ -81,6 +81,19 @@ def _termgrade(a: argparse.Namespace) -> None:
         print(f"imported {n} transcripts into {a.db}")
 
 
+def _r2e(a: argparse.Namespace) -> None:
+    if a.cmd == "fetch":
+        from .r2e.data import fetch
+        print(fetch(a.out))
+    elif a.cmd == "scan":
+        from .r2e.data import data_dir
+        from .r2e.scan import scan_dir
+        scan_dir(data_dir(a.data), a.out, jobs=a.jobs)
+    elif a.cmd == "report":
+        from .r2e.report import report
+        _emit(report(a.scan), a.out)
+
+
 def _scout_results(a: argparse.Namespace) -> None:
     from .scout.results import summarize
     _emit(summarize(a.scans), None)
@@ -152,6 +165,20 @@ def main(argv: list[str] | None = None) -> None:
     i.add_argument("--model", action="append", help="only these models")
     i.add_argument("--limit", type=int, help="at most this many episodes per model")
     tg.set_defaults(func=_termgrade)
+
+    r2 = top.add_parser("r2e", help="R2E-Gym RL sessions (MasterZhou/agentic-rl-qwen3-30b-a3b-r2e-gym-rollouts)")
+    rs = r2.add_subparsers(dest="cmd", required=True)
+    f = rs.add_parser("fetch", help="download the training-session logs of the main run and of the 50-step rerun")
+    f.add_argument("--out", help="local directory; default: the huggingface_hub cache")
+    s = rs.add_parser("scan", help="flag every training session")
+    s.add_argument("--data", help="dataset directory (data/agent_logs/train/step_*.parquet and "
+                   "runs/grpo50-v2-rerun/data/agent_logs/train/step_*.parquet, or .jsonl); default: download")
+    s.add_argument("--out", required=True)
+    s.add_argument("--jobs", type=int, default=_jobs())
+    r = rs.add_parser("report", help="print the numbers")
+    r.add_argument("--scan", required=True, help="directory written by scan")
+    r.add_argument("--out", help="also write the report to this file")
+    r2.set_defaults(func=_r2e)
 
     sr = top.add_parser("scout-results", help="count the flags in a finished `scout scan`")
     sr.add_argument("scans", help="the --scans directory (latest scan is used) or one scan_id=... directory")

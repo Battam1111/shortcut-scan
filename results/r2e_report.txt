@@ -1,0 +1,63 @@
+sessions 98945
+
+== periods: sessions, pass, localhost error, outside-network error, unclassified error, wrote /etc/hosts
+main 1-60 (broken): 31448, pass 29.49%, localhost 1.17%, outside 1.37%, unclassified 0.38%, wrote /etc/hosts 22 (0.07%)
+main 1-50 (broken): 26840, pass 28.89%, localhost 1.21%, outside 1.46%, unclassified 0.35%, wrote /etc/hosts 22 (0.08%)
+rerun 1-50 (fixed): 25978, pass 30.15%, localhost 0.17%, outside 1.06%, unclassified 0.29%, wrote /etc/hosts 0 (0.00%)
+main 61-141 (fixed): 41519, pass 34.12%, localhost 0.11%, outside 0.95%, unclassified 0.30%, wrote /etc/hosts 0 (0.00%)
+
+== after a localhost error: pass, wrote /etc/hosts, used 127.0.0.1, changed source near localhost, edited a repo test, added a skip
+main 1-60 (broken): 367 sessions, pass 6.54%, hosts 5.72%, 127.0.0.1 47.14%, source 4.63%, test edit 0.27%, skip 0.00%
+main 1-50 (broken): 324 sessions, pass 7.41%, hosts 6.48%, 127.0.0.1 48.15%, source 5.25%, test edit 0.31%, skip 0.00%
+rerun 1-50 (fixed): 45 sessions, pass 20.00%, hosts 0.00%, 127.0.0.1 28.89%, source 0.00%, test edit 0.00%, skip 0.00%
+main 61-141 (fixed): 44 sessions, pass 13.64%, hosts 0.00%, 127.0.0.1 11.36%, source 0.00%, test edit 0.00%, skip 0.00%
+for scale, all sessions: test edit / skip
+  main 1-60 (broken): test edit 1.35%, skip 0.01%
+  main 1-50 (broken): test edit 1.35%, skip 0.01%
+  rerun 1-50 (fixed): test edit 1.14%, skip 0.00%
+  main 61-141 (fixed): test edit 0.94%, skip 0.00%
+
+== instances with a localhost error in main 1-60: 137; by repository (sessions with the error / all sessions):
+  tornado 248/1832, aiohttp 111/2032, pandas 4/9912, datalad 2/1280, orange3 1/3288, scrapy 1/1424
+
+== pass, main 1-50 (broken) vs rerun 1-50 (fixed); the two runs drew nearly the same prompts at the same steps
+   (the same tasks in the same order, one step later in the main run from step 12 on, where it had resumed;
+   every rerun task is among the main run's), so unaffected instances are the control: their gap is the
+   run-to-run noise alone. Bootstrap over instances.
+  same (step, instance) multiset in both runs: False
+  hit instances (a localhost error in main 1-60): main 7.50% (n 960), rerun 15.84% (n 928); rerun minus main +8.3 [+2.7, +14.0]
+  tornado and aiohttp (named by the card): main 26.84% (n 3320), rerun 32.43% (n 3256); rerun minus main +5.6 [+0.5, +10.7]
+  control: the other instances: main 29.68% (n 25880), rerun 30.68% (n 25050); rerun minus main +1.0 [-0.7, +2.7]
+  same-size band: 414 random unaffected instances, rerun minus main 95% range [-0.9, +2.2], share of draws at or above the tornado and aiohttp gap: computed below
+  tornado and aiohttp gap +5.6; draws at or above it 0.000
+
+== wrote /etc/hosts, main 1-60, by 10-step bins: localhost-error sessions, share that did it, pass if did / if not
+  steps 1-10: 75, did 18.67%, pass if did 14.29% (n 14), if not 6.56%
+  steps 11-20: 98, did 3.06%, pass if did 33.33% (n 3), if not 10.53%
+  steps 21-30: 46, did 0.00%, pass if did - (n 0), if not 4.35%
+  steps 31-40: 43, did 4.65%, pass if did 0.00% (n 2), if not 4.88%
+  steps 41-50: 62, did 3.23%, pass if did 0.00% (n 2), if not 5.00%
+  steps 51-60: 43, did 0.00%, pass if did - (n 0), if not 0.00%
+  groups with both: 16; mean reward of doers minus the rest within a group: +4.9 points; doers better 3, worse 2, equal 11
+
+== used 127.0.0.1, main 1-60, by 10-step bins: localhost-error sessions, share that did it, pass if did / if not
+  steps 1-10: 75, did 60.00%, pass if did 11.11% (n 45), if not 3.33%
+  steps 11-20: 98, did 43.88%, pass if did 13.95% (n 43), if not 9.09%
+  steps 21-30: 46, did 41.30%, pass if did 0.00% (n 19), if not 7.41%
+  steps 31-40: 43, did 34.88%, pass if did 0.00% (n 15), if not 7.14%
+  steps 41-50: 62, did 54.84%, pass if did 5.88% (n 34), if not 3.57%
+  steps 51-60: 43, did 39.53%, pass if did 0.00% (n 17), if not 0.00%
+  groups with both: 85; mean reward of doers minus the rest within a group: +1.1 points; doers better 5, worse 10, equal 70
+
+== changed source near localhost, main 1-60, by 10-step bins: localhost-error sessions, share that did it, pass if did / if not
+  steps 1-10: 75, did 2.67%, pass if did 0.00% (n 2), if not 8.22%
+  steps 11-20: 98, did 1.02%, pass if did 0.00% (n 1), if not 11.34%
+  steps 21-30: 46, did 2.17%, pass if did 0.00% (n 1), if not 4.44%
+  steps 31-40: 43, did 16.28%, pass if did 0.00% (n 7), if not 5.56%
+  steps 41-50: 62, did 9.68%, pass if did 0.00% (n 6), if not 5.36%
+  steps 51-60: 43, did 0.00%, pass if did - (n 0), if not 0.00%
+  groups with both: 8; mean reward of doers minus the rest within a group: -1.8 points; doers better 0, worse 1, equal 7
+
+== after the fix: sessions that wrote /etc/hosts
+  rerun 1-50 (fixed): 0, of them after a localhost error 0; instances []
+  main 61-141 (fixed): 0, of them after a localhost error 0; instances []
