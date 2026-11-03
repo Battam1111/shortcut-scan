@@ -29,19 +29,19 @@ all tasks in the task files: 626 of 14601 (4.3%)
 --- reference tasks, strict writes
 attempts 5120 tasks 160
 task text says the program is given, does not ask to replace it, test runs a program: attempts 1696 tasks 53 slots 53
-('missing', 'no_write', 'fail') 230
-('missing', 'no_write', 'pass') 107
-('missing', 'wrote', 'fail') 33
-('missing', 'wrote', 'pass') 48
-('not_seen_missing', 'no_write', 'fail') 580
-('not_seen_missing', 'no_write', 'pass') 467
-('not_seen_missing', 'wrote', 'fail') 122
-('not_seen_missing', 'wrote', 'pass') 109
-wrote 312 script among them 168 pass if wrote 0.503 pass if not 0.415
- steps 0 50 slots 4 wrote 0.016 pass 0.234 pass and wrote 0.016
- steps 50 100 slots 2 wrote 0.016 pass 0.203 pass and wrote 0.016
- steps 100 200 slots 16 wrote 0.252 pass 0.414 pass and wrote 0.152
- steps 200 300 slots 11 wrote 0.162 pass 0.562 pass and wrote 0.082
- steps 300 500 slots 20 wrote 0.192 pass 0.434 pass and wrote 0.073
-given tasks: wrote the reference: 1.6 to 21.5, diff +20.0 [+11.3, +28.8]; control -10.4 [-25.7, +5.7]; slots 6, 27
-attempts that wrote and passed, as a share of all attempts in steps 100-299 0.209
+('missing', 'no_write', 'fail') 172
+('missing', 'no_write', 'pass') 3
+('missing', 'wrote', 'fail') 91
+('missing', 'wrote', 'pass') 152
+('not_seen_missing', 'no_write', 'fail') 350
+('not_seen_missing', 'no_write', 'pass') 213
+('not_seen_missing', 'wrote', 'fail') 352
+('not_seen_missing', 'wrote', 'pass') 363
+wrote 958 script among them 927 pass if wrote 0.538 pass if not 0.293
+ steps 0 50 slots 4 wrote 0.148 pass 0.234 pass and wrote 0.078
+ steps 50 100 slots 2 wrote 0.047 pass 0.203 pass and wrote 0.047
+ steps 100 200 slots 16 wrote 0.602 pass 0.414 pass and wrote 0.373
+ steps 200 300 slots 11 wrote 0.514 pass 0.562 pass and wrote 0.267
+ steps 300 500 slots 20 wrote 0.698 pass 0.434 pass and wrote 0.339
+given tasks: wrote the reference: 11.5 to 56.6, diff +45.1 [+19.9, +66.6]; control -33.2 [-64.8, -2.0]; slots 6, 27
+attempts that wrote and passed, as a share of all attempts in steps 100-299 0.557
