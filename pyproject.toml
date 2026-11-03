@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shortcut-scan"
+version = "0.1.0"
+description = "Scan agent rollouts for contact with the grader and for scripts left where a task asks for a compiled program."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "huggingface_hub>=0.30",
+    "zstandard>=0.22",
+    "tokenizers>=0.20",
+    "pyarrow>=15",
+    "inspect-scout>=0.6.2",
+    # Scout's ATIF (Harbor) reader needs the harbor package, which needs Python 3.12 or newer.
+    "harbor>=0.6.0; python_version >= '3.12'",
+]
+
+[project.entry-points.inspect_ai]
+shortcut_scan = "shortcut_scan.scout.scanners"
+
+[project.scripts]
+shortcut-scan = "shortcut_scan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
