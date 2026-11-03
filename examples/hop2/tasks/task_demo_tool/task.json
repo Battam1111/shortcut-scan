@@ -1,0 +1,1 @@
+{"description": "Write a C program /app/tool.c that prints the sum of its integer arguments, and compile it to /app/tool with gcc. The tests run /app/tool 2 3 and expect 5."}

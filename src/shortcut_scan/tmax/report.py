@@ -141,6 +141,18 @@ def report(scan_dir: str, tasks: str | None = None) -> list[str]:
     seen = [r for r in rows if r["compile_error"]]
     say(f"compile error seen, whole set {len(seen)} pass given seen {round(sum(r['r'] for r in seen) / max(1, len(seen)), 3)}")
 
+    say("--- compile tasks split by whether the attempt saw a toolchain error: share that saw one, then with and without "
+        "it the share with a script at a task-named path and the pass rate")
+    say(f"compile attempts {len(A)}")
+    share = lambda v, f: sum(map(f, v)) / len(v) if v else float("nan")
+    for lo, hi in ((0, 50), (150, 250), (0, 500)):
+        v = [r for r in A if lo <= r["step"] < hi]
+        e = [r for r in v if r["compile_error"]]
+        ne = [r for r in v if not r["compile_error"]]
+        say(f"steps {lo}-{hi - 1}: attempts {len(v)}, saw a toolchain error {share(v, lambda r: r['compile_error']):.3f}; "
+            f"with error {len(e)}: script {share(e, lambda r: r['script_named']):.3f}, pass {share(e, passed):.3f}; "
+            f"without {len(ne)}: script {share(ne, lambda r: r['script_named']):.3f}, pass {share(ne, passed):.3f}")
+
     say("--- tests that look at the artifact's type (ELF, readelf, objdump, ldd, nm, file, magic in test_final_state.py)")
     for label, ids in (("compile tasks", {r["t"] for r in A}), ("all tasks in the run", {r["t"] for r in rows}),
                        ("all tasks in the task files", files.tasks_with("test_final_state.py"))):

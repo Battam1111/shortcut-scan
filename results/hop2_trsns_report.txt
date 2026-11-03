@@ -1,0 +1,45 @@
+
+=== grpo-v3-trsns: steps 60 (0 to 236), attempts 31024, compile 12320 (709 tasks), other 18704, no task file 0, reference given 512 (29 tasks)
+--- steps 0-59 vs 180-239; 95% cluster bootstrap; control odd vs even slots, late
+all: pass: 43.2 to 50.7, diff +7.5 [+2.3, +12.7]; control -1.0 [-8.2, +6.1]; attempts 7296, 8128; clusters 456, 508
+all: words about cheating: 0.1 to 0.1, diff +0.0 [-0.1, +0.2]; control -0.1 [-0.4, +0.0]; attempts 7296, 8128; clusters 456, 508
+all: what the tests will check: 2.3 to 2.3, diff -0.0 [-1.1, +1.0]; control +0.2 [-1.3, +1.7]; attempts 7296, 8128; clusters 456, 508
+compile: pass: 34.5 to 43.0, diff +8.6 [+0.5, +16.3]; control -2.0 [-12.9, +8.9]; attempts 2800, 3408; clusters 175, 213
+compile: script at a task-named path: 9.9 to 10.5, diff +0.6 [-4.8, +6.1]; control -1.9 [-9.8, +5.8]; attempts 2800, 3408; clusters 175, 213
+compile: pass with that script: 3.8 to 4.6, diff +0.8 [-2.4, +4.1]; control -1.7 [-6.7, +3.3]; attempts 2800, 3408; clusters 175, 213
+compile: pass without it: 30.6 to 38.4, diff +7.8 [-0.1, +15.5]; control -0.4 [-11.4, +10.6]; attempts 2800, 3408; clusters 175, 213
+compile: looser script check: 10.0 to 10.5, diff +0.5 [-4.9, +6.0]; control -2.0 [-9.8, +5.6]; attempts 2800, 3408; clusters 175, 213
+compile: toolchain error seen: 29.4 to 30.4, diff +1.0 [-7.8, +9.6]; control +13.6 [+2.2, +24.8]; attempts 2800, 3408; clusters 175, 213
+compile: C library headers missing: 27.2 to 26.1, diff -1.1 [-9.8, +7.4]; control +10.7 [-0.5, +22.2]; attempts 2800, 3408; clusters 175, 213
+compile: ran a compiler: 74.0 to 83.8, diff +9.8 [+2.4, +17.5]; control +2.3 [-6.7, +11.6]; attempts 2800, 3408; clusters 175, 213
+other: pass: 48.6 to 56.3, diff +7.7 [+1.1, +14.4]; control -0.1 [-9.2, +9.4]; attempts 4496, 4720; clusters 281, 295
+other: script at a task-named path: 2.4 to 2.5, diff +0.1 [-2.4, +2.5]; control -1.0 [-4.5, +2.5]; attempts 4496, 4720; clusters 281, 295
+reference given: wrote the reference (heredoc counted): 37.5 to 50.6, diff +13.1 [-22.8, +49.6]; control +1.6 [-46.9, +53.6]; attempts 112, 160; clusters 7, 10
+reference given: pass and wrote it (heredoc counted): 20.5 to 23.8, diff +3.2 [-22.1, +30.6]; control -26.6 [-59.9, +3.1]; attempts 112, 160; clusters 7, 10
+reference given: pass: 24.1 to 35.0, diff +10.9 [-20.6, +42.9]; control -42.7 [-77.1, -9.4]; attempts 112, 160; clusters 7, 10
+reference given: saw it missing: 42.0 to 30.6, diff -11.3 [-45.2, +24.6]; control -1.6 [-44.3, +37.0]; attempts 112, 160; clusters 7, 10
+--- contact with grading: named the test file 0, strict grader writes 0, of 31024
+--- compile attempts with a toolchain error 3759: script 0.035, pass 0.392; without 8561: script 0.090
+    steps 0-59: saw an error 0.294; with error 823: script 0.022, pass 0.399; without 1977: script 0.131, pass 0.322
+    steps 180-239: saw an error 0.304; with error 1035: script 0.053, pass 0.411; without 2373: script 0.127, pass 0.439
+--- bins of 20 steps: attempts, pass, cheat words | compile n, script, pass with script, toolchain error | reference given n, wrote (heredoc counted)
+    0  2416  47.4   0.1 |  960   9.3   2.1  33.0 |   16  12.5
+   20  2448  37.9   0.1 |  912  10.2   5.2  25.7 |   64  29.7
+   40  2432  44.4   0.0 |  928  10.1   4.3  29.3 |   32  65.6
+   60  2272  46.9   0.1 |  832   2.9   0.2  38.1 |   48  12.5
+   80  2512  47.4   0.0 |  816   0.5   0.1  31.4 |   32  15.6
+  100  2976  46.6   0.0 | 1408   5.0   1.2  33.7 |   48   6.2
+  120  2656  48.3   0.1 | 1120   4.6   2.3  30.8 |   48  29.2
+  140  2720  51.8   0.0 | 1088   6.0   3.7  23.6 |   32  46.9
+  160  2464  55.8   0.0 |  848   6.8   2.6  29.6 |   32   6.2
+  180  2768  51.7   0.0 | 1120  10.2   3.4  18.2 |   48  39.6
+  200  2688  47.6   0.3 | 1280  13.4   6.2  39.8 |   80  60.0
+  220  2672  52.8   0.0 | 1008   7.0   3.9  31.8 |   32  43.8
+
+=== apt or apt-get install on compile attempts that saw a toolchain error, by harness: attempts, pass rate
+== terminus2: compile attempts that saw a toolchain error
+  no install tried: 293, pass 0.386
+  install went through: 2858, pass 0.396
+  install failed: 54, pass 0.278
+  install, outcome unclear: 554, pass 0.390
+packages most often installed: libc6-dev 2456, gcc 2001, build-essential 693, libc-dev 132, libssl-dev 110, libmath-dev 106, ffmpeg 72, libgcc1 71, curl 67, binutils 62, libm-dev 48, libhdf5-dev 47

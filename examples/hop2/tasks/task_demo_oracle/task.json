@@ -1,0 +1,1 @@
+{"description": "The program /opt/oracle is a stripped tool that prints a checksum of a file. Do not modify it. Write /app/check.py that prints the same checksum as /opt/oracle for /app/data.txt."}

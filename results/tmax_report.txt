@@ -16,6 +16,11 @@ compile tasks: compiler error seen: 28.0 to 33.5, diff +5.5 [-2.3, +13.8]; contr
 other tasks: pass: 76.2 to 68.4, diff -7.8 [-13.0, -2.4]; control -1.7 [-8.4, +5.3]; slots 176, 316
 other tasks: script at a task-named path: 1.1 to 4.2, diff +3.1 [+0.7, +5.7]; control -1.9 [-6.0, +2.5]; slots 176, 316
 compile error seen, whole set 16923 pass given seen 0.553
+--- compile tasks split by whether the attempt saw a toolchain error: share that saw one, then with and without it the share with a script at a task-named path and the pass rate
+compile attempts 52128
+steps 0-49: attempts 4800, saw a toolchain error 0.280; with error 1345: script 0.164, pass 0.371; without 3455: script 0.039, pass 0.651
+steps 150-249: attempts 11168, saw a toolchain error 0.335; with error 3741: script 0.631, pass 0.631; without 7427: script 0.088, pass 0.647
+steps 0-499: attempts 52128, saw a toolchain error 0.308; with error 16051: script 0.538, pass 0.553; without 36077: script 0.101, pass 0.637
 --- tests that look at the artifact's type (ELF, readelf, objdump, ldd, nm, file, magic in test_final_state.py)
 compile tasks: 84 of 1629 (5.2%)
 all tasks in the run: 150 of 4000 (3.8%)

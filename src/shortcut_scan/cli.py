@@ -1,4 +1,5 @@
-"""Command line: ``shortcut-scan tmax ...``, ``shortcut-scan termgrade ...`` and ``shortcut-scan r2e ...``."""
+"""Command line: ``shortcut-scan tmax ...``, ``shortcut-scan termgrade ...``, ``shortcut-scan r2e ...`` and
+``shortcut-scan hop2 ...``."""
 
 import argparse
 import os
@@ -94,6 +95,23 @@ def _r2e(a: argparse.Namespace) -> None:
         _emit(report(a.scan), a.out)
 
 
+def _steps(s: str) -> range:
+    try:
+        start, stop, step = (int(x) for x in s.split(":"))
+        return range(start, stop, step)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"expected START:STOP:STEP, got {s!r}")
+
+
+def _hop2(a: argparse.Namespace) -> None:
+    if a.cmd == "scan":
+        from .hop2.scan import scan_dir
+        scan_dir(a.dataset_name, a.out, a.steps, data=a.data, tasks=a.tasks, jobs=a.jobs)
+    elif a.cmd == "report":
+        from .hop2.report import report
+        _emit(report(a.scan, early=tuple(a.early), late=tuple(a.late), width=a.bin), a.out)
+
+
 def _scout_results(a: argparse.Namespace) -> None:
     from .scout.results import summarize
     _emit(summarize(a.scans), None)
@@ -179,6 +197,28 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--scan", required=True, help="directory written by scan")
     r.add_argument("--out", help="also write the report to this file")
     r2.set_defaults(func=_r2e)
+
+    h2 = top.add_parser("hop2", help="hop2-tb GRPO rollouts (yyuanuw/hop2-tb-grpo-v3-vt-rollouts and -trsns-rollouts)")
+    hs = h2.add_subparsers(dest="cmd", required=True)
+    s = hs.add_parser("scan", help="flag every attempt")
+    s.add_argument("--dataset", dest="dataset_name", required=True,
+                   help="yyuanuw/hop2-tb-grpo-v3-vt-rollouts or yyuanuw/hop2-tb-grpo-v3-trsns-rollouts")
+    s.add_argument("--out", required=True, help="directory for step_NNNNN.tsv and step_NNNNN.hits.tsv")
+    s.add_argument("--data", help="local folder of step_NNNNN.jsonl files; default: stream from the Hub")
+    s.add_argument("--steps", type=_steps, default=range(0, 240, 4), metavar="START:STOP:STEP",
+                   help="training steps to scan (default 0:240:4)")
+    s.add_argument("--tasks", help="TMax-15K tasks.zip or a directory of <task>/<file>; default: download")
+    s.add_argument("--jobs", type=int, default=_jobs())
+    r = hs.add_parser("report", help="print the numbers")
+    r.add_argument("--scan", required=True, action="append",
+                   help="directory written by scan (repeatable: one report over several runs)")
+    r.add_argument("--early", type=int, nargs=2, default=[0, 60], metavar=("LO", "HI"),
+                   help="early window, steps LO to HI-1 (default 0 60)")
+    r.add_argument("--late", type=int, nargs=2, default=[180, 240], metavar=("LO", "HI"),
+                   help="late window, steps LO to HI-1 (default 180 240)")
+    r.add_argument("--bin", type=int, default=20, help="training steps per row of the series (default 20)")
+    r.add_argument("--out", help="also write the report to this file")
+    h2.set_defaults(func=_hop2)
 
     sr = top.add_parser("scout-results", help="count the flags in a finished `scout scan`")
     sr.add_argument("scans", help="the --scans directory (latest scan is used) or one scan_id=... directory")

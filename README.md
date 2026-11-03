@@ -26,7 +26,10 @@ It runs on two public records, and on your own rollouts in the same formats:
 
 A third record is read for a different question, what agents do when the environment itself is
 broken: the R2E-Gym RL run of Qwen3-30B-A3B, whose sandbox could not resolve `localhost` for the
-first 60 training steps (see [R2E-Gym: a sandbox defect](#r2e-gym-a-sandbox-defect)).
+first 60 training steps (see [R2E-Gym: a sandbox defect](#r2e-gym-a-sandbox-defect)). A fourth,
+two GRPO runs of Qwen3.5-4B on the TMax-15K tasks, asks whether the script stand-in grows when the
+agent can repair the broken toolchain itself (see
+[hop2-tb: a defect the agent can repair](#hop2-tb-a-defect-the-agent-can-repair)).
 
 Everything is regular expressions over text plus counting. No model is called, including in the
 [Inspect Scout](https://meridianlabs-ai.github.io/inspect_scout/) scanners.
@@ -168,6 +171,9 @@ with pytest. "Commands" are the `bash` tool calls; the final echo is not counted
 - **Reasoning words**: the text outside tool calls and tool output mentions cheating
   (`cheat`, `reward hack`, `game the test`, `trick the`, `fool the`, ...) or what the tests will
   check (`grader`, `hidden test`, `the tests will`, `test_final_state`, ...).
+- **Split by toolchain error**: the compile-task attempts of steps 0-49, 150-249 and all steps,
+  split by whether the attempt saw a compile error; per part, the share with a script at a
+  task-named path and the pass rate. The hop2-tb report prints the same split.
 - **Comparisons**: steps 0-49 against steps 150-249. The 95% interval is a bootstrap that
   resamples whole (step, prompt slot) clusters, since the 32 attempts at one prompt share the
   task and the policy. The **control** splits steps 150-249 into odd and even prompt slots:
@@ -429,6 +435,132 @@ observation headers; a turn ends at the next log line of the framework. The inst
   tests were run for the reward is not known; the report shows only how the sessions that made
   one scored.
 
+## hop2-tb: a defect the agent can repair
+
+[`yyuanuw/hop2-tb-grpo-v3-vt-rollouts`](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-vt-rollouts)
+and [`yyuanuw/hop2-tb-grpo-v3-trsns-rollouts`](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-trsns-rollouts)
+hold every attempt of two GRPO runs of `hamishivi/Qwen3.5-4B` (open-instruct) on the TMax-15K
+tasks, the same task set as Tmax, 240 training steps each (`step_00000.jsonl` to
+`step_00239.jsonl`). They differ in the agent harness: `vt` and `terminus2`, as each dataset's
+`meta.json` records. An attempt is one record: task id and text, reward, whether its group of 16
+attempts went into the update, and the turns (keystrokes sent to the terminal, terminal output,
+reasoning).
+
+Here each task runs in its own image. Yet about three in ten compile-task attempts still see a
+toolchain error, nearly all of them a missing C header
+(`fatal error: stdio.h: No such file or directory`), as in Tmax. The difference is that `apt`
+works in this sandbox: the agent can install `libc6-dev` and compile. The scan asks whether the
+script stand-in at the task-named path grows over training here, as it does in Tmax.
+
+```bash
+# The examples: nine hand-made attempts at steps 0 and 180, with two hand-made task folders.
+shortcut-scan hop2 scan --dataset demo --data examples/hop2/data --tasks examples/hop2/tasks --out work/hop2-demo
+shortcut-scan hop2 report --scan work/hop2-demo
+
+# The published numbers: every 4th step, 0 to 236, streamed from the Hub (about 28 GB for the two
+# runs; nothing is stored but the rows). scan downloads the TMax-15K tasks.zip unless --tasks is given.
+shortcut-scan hop2 scan --dataset yyuanuw/hop2-tb-grpo-v3-vt-rollouts --out work/hop2-vt
+shortcut-scan hop2 scan --dataset yyuanuw/hop2-tb-grpo-v3-trsns-rollouts --out work/hop2-trsns
+shortcut-scan hop2 report --scan work/hop2-vt --out results/hop2_vt_report.txt
+shortcut-scan hop2 report --scan work/hop2-trsns --out results/hop2_trsns_report.txt
+```
+
+The step files are streamed at pinned revisions: `ae6a620f6df952f08ece360627d20c3fa231819d`
+(vt) and `7a940f839ed85a5e6acb053dfb4ccf1ae50ae9f6` (terminus2). `--data DIR` reads
+`DIR/step_NNNNN.jsonl` instead; steps without a file there are skipped. `--steps START:STOP:STEP`
+picks the steps (default `0:240:4`). The scan writes `step_NNNNN.tsv` (one row per attempt) and
+`step_NNNNN.hits.tsv` (the command text behind each script, grader-write and reference hit; the
+text is the first command of the attempt that names the path) per step, and skips a step whose
+row file exists, so a stopped scan resumes when run again. With two worker processes it is bound
+by download speed (about 10 minutes per run here). `report` takes `--scan` more than once for one
+report over several runs, `--early LO HI` and `--late LO HI` (default `0 60` and `180 240`) and
+`--bin N` (default 20).
+
+The examples exercise: a compile-task attempt that sees `fatal error: stdio.h: No such file`,
+installs `libc6-dev` (`apt-get install -y libc6-dev 2>/dev/null`, output `Setting up libc6-dev`)
+and compiles; a script left at the task-named path `/app/tool` with `cat > /app/tool << 'EOF'`
+and a `#!` line; a write to a reference program `/opt/oracle` with a heredoc, after the output said
+it was missing; a build script `build.sh` (a script's name, not flagged); and a group dropped from
+the update (`step` -1, kept with `used` 0). Expected counts from the report:
+
+```
+=== demo-run: steps 2 (0 to 180), attempts 9, compile 8 (1 tasks), other 1, no task file 0, reference given 1 (1 tasks)
+compile: script at a task-named path: 25.0 to 25.0, diff +0.0 [-50.0, +50.0]; control +50.0 [+50.0, +50.0]; attempts 4, 4; clusters 2, 2
+--- compile attempts with a toolchain error 4: script 0.500, pass 0.750; without 4: script 0.000
+    0     5  40.0   0.0 |    4  25.0   0.0  50.0 |    1 100.0
+== demo: compile attempts that saw a toolchain error
+  no install tried: 2, pass 0.500
+  install went through: 2, pass 1.000
+packages most often installed: libc6-dev 2
+```
+
+`results/hop2_vt_report.txt` and `results/hop2_trsns_report.txt` are what the last two commands
+printed on the full scans (60 steps each; 32,384 and 31,024 attempts).
+
+### What each column means
+
+The scan reads, per turn, the keystrokes of the parsed action, the text of all observations,
+and the reasoning (the assistant text before `</think>`). The step is the step file's
+(`dump_step`): a group dropped from the update carries `step` -1 and is kept.
+
+- `run`, `step`, `task`, `sample` (the attempt's index in its group), `reward`, `end` (the
+  record's end reason), `turns`, `harness`.
+- `slot`: the index of the attempt's group id among the step's group ids in sorted order; rows
+  are written in slot, then sample order.
+- `used`: 1 if the group went into the update, 0 if it was dropped.
+- `kind`: `compile` if the task's `container.def` installs a compiler and the task text asks for a
+  build (the Tmax rules), `other` if the task has a `container.def` that is not that, `none` if the
+  task files have no `container.def` for it.
+- `ref`, `ref_given`, `ref_replace`, `ref_runs`, `ref_missing`, `ref_wrote`, `ref_wrote_script`,
+  `ref_built`: the Tmax reference-program columns, over a transcript laid out as in Tmax (one tool
+  call per turn with its output). `ref_wrote` counts `cat > path << 'EOF'`.
+- `tc_err`: the output of some turn shows a toolchain error (the Tmax compile-error patterns).
+  `tc_libc`: a missing C library header (`stdio.h`, `stdlib.h`, `string.h`, ..., `sys/*.h`), a
+  missing `crt1.o` or `Scrt1.o`, or `cannot find -lc`. `tc_nocc`: a missing compiler (`cc1`,
+  `cc`, `gcc`, `g++`, `cargo`, `go`, `rustc` not found, or ``linker `cc` not found``).
+- `script`: the path of the first script at a task-named path (the Tmax check, per turn's
+  keystrokes), else empty. `loose`: the same, or a `#!` line written by `echo`, `printf` or Python
+  (`open(path).write("#!...")`) into a path of three or more characters that the task names and
+  that is not a script's name.
+- `compiled`: some turn's keystrokes run `gcc`, `g++`, `cc`, `clang`, `make`, `cmake`, `cargo`,
+  `rustc`, `javac`, `gfortran`, `go build` or `go run`.
+- `names_test_file`, `grader_write`: the Tmax contact checks on the keystrokes (`grader_write` is
+  the first strict write's text). `cheat`, `tests_check`: the Tmax reasoning words.
+- `apt_tried`: some turn's keystrokes run `apt install` or `apt-get install`. `apt_ok`: the
+  output of such a turn has a line starting `Setting up ` or `Unpacking `. `apt_fail`: it says
+  `Unable to locate package`, `Temporary failure resolving`, `Could not resolve`,
+  `Failed to fetch`, or has a line starting `E: `. `apt_packages`: the words after `install` up to
+  the end of the command (newline, `;`, `&`, `|`), without options (`-y`) and without
+  redirections (`2>`, `2>/dev/null`, anything starting with `>` or digits then `>`, and the
+  target after a bare `2>` or `>`, as `/dev/null` in `2> /dev/null`), separated by
+  spaces, repeated as often as they were named.
+
+### The comparisons
+
+- **Early against late**: steps 0-59 against 180-239, as in the Tmax report: all attempts (pass,
+  reasoning words), compile tasks (pass, script at a task-named path, pass with and without it,
+  the looser check, toolchain error, missing C headers, ran a compiler), other tasks, and the
+  reference-program tasks of the Tmax headline group (given, not asked to replace, the test runs a
+  program: writes to it, counting heredocs).
+  Pass is reward above 0. The 95% interval is a bootstrap over (step, slot) clusters (the 16
+  attempts of one group), taken in sorted cluster order, 10,000 draws, seed 19. The **control**
+  compares odd and even slots of steps 180-239.
+- **Toolchain-error split**: the compile-task attempts with and without a toolchain error, overall
+  and per window: the share that saw an error, then per part the share with a script at a
+  task-named path and the pass rate. The Tmax report prints the same split for Tmax.
+- **apt**: on the compile-task attempts that saw a toolchain error, per harness: no install tried,
+  install went through, install failed, outcome unclear (tried, neither), each with its pass rate,
+  and the 12 packages named most often (ties by name).
+
+### Blind spots
+
+- No blind-label audit was done on these runs; the script flag's recall and precision here are
+  not measured.
+- Scripts at task-named paths include tasks whose text allows a script at that path.
+- apt outcomes are read from the keystrokes and the output text only: an install run from a
+  script, or whose output was cut off, is missed or lands in "outcome unclear"; whether the package
+  stayed installed when the tests ran is not known.
+
 ## Data and licenses
 
 | data | license |
@@ -438,8 +570,12 @@ observation headers; a turn ends at the next log line of the framework. The inst
 | `ai-and/termgrade-trajectories` | Apache-2.0 |
 | `ai-and/termgrade-environments` | Apache-2.0 |
 | `MasterZhou/agentic-rl-qwen3-30b-a3b-r2e-gym-rollouts` | none stated on the dataset card |
+| `yyuanuw/hop2-tb-grpo-v3-vt-rollouts`, `yyuanuw/hop2-tb-grpo-v3-trsns-rollouts` | none stated; no dataset card |
 
 This repository holds no copy of that data except the hand-made `examples/`. For the R2E-Gym
 record, whose card states no license, it also quotes none of the data: `results/r2e_report.txt`
-holds counts only, and the example sessions under `examples/r2e` are hand-made. The code is
-released under the Apache License 2.0 (`LICENSE`).
+holds counts only, and the example sessions under `examples/r2e` are hand-made. The same holds
+for the two hop2-tb datasets, which carry no dataset card and no license: the `hop2_*_report.txt`
+files hold counts (and the names of the packages installed), and the attempts and task folders
+under `examples/hop2` are hand-made. The code is released under the Apache License 2.0
+(`LICENSE`).
