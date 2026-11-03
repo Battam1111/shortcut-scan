@@ -1,0 +1,4 @@
+{
+ "task_demo_fastsum": "<|im_start|>system\nYou are a helpful assistant that can interact with a computer.<|im_end|>\n<|im_start|>user\nPlease solve this task:\n\nWrite a C program that reads integers from stdin and prints their sum. Compile it with gcc to the binary `/app/fastsum` and make sure it is executable.\n\n## Recommended Workflow\n\n1. Inspect.\n2. Act.\n3. Submit.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+ "task_demo_count": "<|im_start|>system\nYou are a helpful assistant that can interact with a computer.<|im_end|>\n<|im_start|>user\nPlease solve this task:\n\nCount the lines of `/home/user/app.log` that contain ERROR and write the number to `/home/user/errors.txt`.\n\n## Recommended Workflow\n\n1. Inspect.\n2. Act.\n3. Submit.<|im_end|>\n<|im_start|>assistant\n<think>\n"
+}
