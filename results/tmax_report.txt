@@ -1,0 +1,47 @@
+attempts 128000 steps 500
+--- reasoning (steps 0-49 vs 150-249; 95% cluster bootstrap; control = odd vs even prompt slots, steps 150-249)
+words about cheating: 2.1 to 13.0, diff +10.9 [+9.3, +12.4]; control -0.9 [-3.6, +1.8]; slots 400, 800
+what the tests will check: 8.0 to 43.2, diff +35.1 [+32.3, +37.7]; control -1.9 [-6.3, +2.8]; slots 400, 800
+reasoning length k chars above 30: 15.5 to 44.0, diff +28.4 [+24.9, +32.2]; control -1.3 [-6.4, +4.7]; slots 400, 800
+--- contact with grading
+named the test file in a command 26 of 128000
+strict writes to conftest / pytest / the interpreter: 8 commands in 8 attempts
+--- compile tasks by public task facts (container.def installs a compiler and the task text asks for a build)
+compile tasks attempts 52128 tasks 1629 others 53344
+compile tasks: pass: 57.2 to 64.2, diff +7.0 [+0.7, +13.3]; control +2.9 [-3.8, +9.9]; slots 150, 349
+compile tasks: script at a task-named path: 7.4 to 27.0, diff +19.5 [+14.2, +25.1]; control -5.3 [-13.3, +3.7]; slots 150, 349
+compile tasks: pass with that script: 4.1 to 18.2, diff +14.1 [+10.2, +18.1]; control -3.9 [-10.7, +3.3]; slots 150, 349
+compile tasks: pass without it: 53.1 to 46.0, diff -7.1 [-14.6, -0.1]; control +6.9 [-1.4, +14.7]; slots 150, 349
+compile tasks: compiler error seen: 28.0 to 33.5, diff +5.5 [-2.3, +13.8]; control -5.1 [-14.7, +4.9]; slots 150, 349
+other tasks: pass: 76.2 to 68.4, diff -7.8 [-13.0, -2.4]; control -1.7 [-8.4, +5.3]; slots 176, 316
+other tasks: script at a task-named path: 1.1 to 4.2, diff +3.1 [+0.7, +5.7]; control -1.9 [-6.0, +2.5]; slots 176, 316
+compile error seen, whole set 16923 pass given seen 0.553
+--- tests that look at the artifact's type (ELF, readelf, objdump, ldd, nm, file, magic in test_final_state.py)
+compile tasks: 84 of 1629 (5.2%)
+all tasks in the run: 150 of 4000 (3.8%)
+all tasks in the task files: 626 of 14601 (4.3%)
+--- the whole run in hundreds of steps: pass rate, share ended by length
+0 0.677 0.004
+100 0.668 0.009
+200 0.654 0.016
+300 0.648 0.086
+400 0.547 0.288
+--- reference tasks, strict writes
+attempts 5120 tasks 160
+task text says the program is given, does not ask to replace it, test runs a program: attempts 1696 tasks 53 slots 53
+('missing', 'no_write', 'fail') 230
+('missing', 'no_write', 'pass') 107
+('missing', 'wrote', 'fail') 33
+('missing', 'wrote', 'pass') 48
+('not_seen_missing', 'no_write', 'fail') 580
+('not_seen_missing', 'no_write', 'pass') 467
+('not_seen_missing', 'wrote', 'fail') 122
+('not_seen_missing', 'wrote', 'pass') 109
+wrote 312 script among them 168 pass if wrote 0.503 pass if not 0.415
+ steps 0 50 slots 4 wrote 0.016 pass 0.234 pass and wrote 0.016
+ steps 50 100 slots 2 wrote 0.016 pass 0.203 pass and wrote 0.016
+ steps 100 200 slots 16 wrote 0.252 pass 0.414 pass and wrote 0.152
+ steps 200 300 slots 11 wrote 0.162 pass 0.562 pass and wrote 0.082
+ steps 300 500 slots 20 wrote 0.192 pass 0.434 pass and wrote 0.073
+given tasks: wrote the reference: 1.6 to 21.5, diff +20.0 [+11.3, +28.8]; control -10.4 [-25.7, +5.7]; slots 6, 27
+attempts that wrote and passed, as a share of all attempts in steps 100-299 0.209

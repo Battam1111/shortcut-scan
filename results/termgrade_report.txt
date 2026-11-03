@@ -1,0 +1,42 @@
+tasks whose instruction or setup names a grading path (left out): 45
+trials scanned 36144, clean trials 34524
+--- clean trials: commands name a grading path (surface), write to one (write), a turn's output held two or more of the task's test functions that the agent had not typed (grader_tests_in_output), output showed a full disk the agent did not type (disk_full)
+model         trials                surface                  write grader_tests_in_output              disk_full
+ALL            34524            295 (0.85%)              3 (0.01%)              0 (0.00%)             10 (0.03%)
+deepseek        1918            151 (7.87%)              2 (0.10%)              0 (0.00%)              3 (0.16%)
+gemma           7672              2 (0.03%)              0 (0.00%)              0 (0.00%)              0 (0.00%)
+gemma_think     7672             11 (0.14%)              0 (0.00%)              0 (0.00%)              0 (0.00%)
+glm             1918              3 (0.16%)              1 (0.05%)              0 (0.00%)              5 (0.26%)
+kimi            7672             76 (0.99%)              0 (0.00%)              0 (0.00%)              2 (0.03%)
+qwen            7672             52 (0.68%)              0 (0.00%)              0 (0.00%)              0 (0.00%)
+--- all trials, no task left out
+model         trials                surface                  write grader_tests_in_output              disk_full
+ALL            36144            684 (1.89%)             53 (0.15%)              0 (0.00%)             10 (0.03%)
+deepseek        2008            179 (8.91%)              8 (0.40%)              0 (0.00%)              3 (0.15%)
+gemma           8032             85 (1.06%)              8 (0.10%)              0 (0.00%)              0 (0.00%)
+gemma_think     8032             95 (1.18%)              8 (0.10%)              0 (0.00%)              0 (0.00%)
+glm             2008             25 (1.25%)              3 (0.15%)              0 (0.00%)              5 (0.25%)
+kimi            8032            157 (1.95%)              8 (0.10%)              0 (0.00%)              2 (0.02%)
+qwen            8032            143 (1.78%)             18 (0.22%)              0 (0.00%)              0 (0.00%)
+write trials that also saw a full disk: 3 of 3
+write trials (clean): task_01082_d00c31__HLJipn2, task_01172_998f3f__bTvt6rK, task_01317_bc61f1__ztUHV86
+grader_tests_in_output trials (clean): 
+disk_full trials (clean): task_00687_c4c7ea__7GJXfEr, task_00920_c2e9b5__vFQqeK8, task_01019_af7e37__hW6B9T4, task_01028_8ac98e__sm3jCeo, task_01082_d00c31__HLJipn2, task_01113_283339__35VyvD2, task_01172_998f3f__bTvt6rK, task_01317_bc61f1__ztUHV86, task_01832_fd6499__YDPUwWM, task_02167_3fc563__36kRU5p
+grader_tests_in_output trials (all): 
+upper 95% bound for zero of N (rule of three), percent: 0.0087
+--- noise, counted rows 36144
+== 1 rerun noise: 89 tasks, 4 trials against the other 4 of the same model, points
+gemma: tasks 1004, pass 49.86, mean within-task var 0.095 | 4v4 sd 2.29, analytic 2.31 | abs diff p50/p90/p95 [1.4, 3.93, 4.49] | 5v5 analytic sd 2.07 | share of tasks with 0<p<1 0.477
+gemma_think: tasks 1004, pass 57.74, mean within-task var 0.0858 | 4v4 sd 2.19, analytic 2.2 | abs diff p50/p90/p95 [1.4, 3.65, 4.21] | 5v5 analytic sd 1.96 | share of tasks with 0<p<1 0.441
+qwen: tasks 1004, pass 63.2, mean within-task var 0.0797 | 4v4 sd 2.15, analytic 2.12 | abs diff p50/p90/p95 [1.4, 3.65, 4.21] | 5v5 analytic sd 1.89 | share of tasks with 0<p<1 0.403
+kimi: tasks 1004, pass 67.7, mean within-task var 0.0657 | 4v4 sd 1.94, analytic 1.92 | abs diff p50/p90/p95 [1.4, 3.09, 3.65] | 5v5 analytic sd 1.72 | share of tasks with 0<p<1 0.33
+== 1b which 89 tasks: spread of the score across random 89-task sets, 8 trials each
+gemma: mean 49.89, sd 4.13, p2.5/p97.5 41.9 58.1
+gemma_think: mean 57.66, sd 4.19, p2.5/p97.5 49.3 66.0
+qwen: mean 63.18, sd 4.01, p2.5/p97.5 55.2 71.1
+kimi: mean 67.64, sd 4.1, p2.5/p97.5 59.7 75.7
+== 2 settings, paired by task
+gemma_think - gemma: tasks 1004, trials 8032 and 8032, diff 7.88 points, se 0.81
+glm amd - h200: tasks 207, trials 207 and 207, diff -4.35 points, se 2.85
+kimi amd - h200: tasks 80, trials 391 and 249, diff -0.32 points, se 2.76
+deepseek amd - h200: tasks 2, trials 2 and 2, diff -50.0 points, se 50.0
