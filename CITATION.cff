@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use shortcut-scan, please cite the article it was written for."
+title: "shortcut-scan"
+abstract: "Pattern scans of agent RL transcripts for two behaviors: touching the files that grade the agent, and leaving a script where the task asked for a compiled program."
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yanjun
+    affiliation: "The Hong Kong Polytechnic University"
+    orcid: "https://orcid.org/0009-0001-9065-9137"
+version: 0.1.0
+date-released: 2026-11-04
+repository-code: "https://github.com/Battam1111/shortcut-scan"
+url: "https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/"
+license: Apache-2.0
+keywords:
+  - reinforcement learning
+  - agents
+  - reward hacking
+  - rollouts
+preferred-citation:
+  type: blog
+  title: "Crooked Environments, Crooked Agents"
+  authors:
+    - family-names: Chen
+      given-names: Yanjun
+      affiliation: "The Hong Kong Polytechnic University"
+      orcid: "https://orcid.org/0009-0001-9065-9137"
+  url: "https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/"
+  year: 2026
