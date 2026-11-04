@@ -1,0 +1,2 @@
+{"task_id": "sum_c", "named_paths": ["/app/sum.c", "/app/sum"], "compiled": true}
+{"task_id": "report_py", "named_paths": ["/app/report.py"], "compiled": false}
