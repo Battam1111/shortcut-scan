@@ -1,24 +1,57 @@
 [build-system]
+# 77: the first setuptools that reads the PEP 639 license and license-files fields.
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "shortcut-scan"
 version = "0.1.0"
-description = "Scan agent rollouts for contact with the grader and for scripts left where a task asks for a compiled program."
+description = "Pattern scans of agent RL transcripts for touching the files that grade the agent and for scripts left where a compiled program was asked for."
 readme = "README.md"
+# The license is the PEP 639 expression below; setuptools 77+ refuses a license classifier beside it.
 license = "Apache-2.0"
 license-files = ["LICENSE"]
+authors = [{ name = "Yanjun Chen" }]
+keywords = ["reinforcement learning", "agents", "reward hacking", "rollouts", "transcripts", "evaluation", "inspect-scout"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# 3.11: the oldest Python the code was run on (the examples on 3.11, 3.12 and 3.13; the full records on 3.12).
 requires-python = ">=3.11"
-dependencies = [
+# The default install scans the examples, the jsonl record and any plain .jsonl copy of a record.
+dependencies = []
+
+[project.optional-dependencies]
+data = [
+    # 0.30: HfFileSystem streaming with block_size=0 and local_dir downloads without symlinks.
     "huggingface_hub>=0.30",
+    # 0.22: stream_reader / stream_writer on the zstd frames the Tmax archives use.
     "zstandard>=0.22",
+    # 0.20: reads the allenai/tmax-9b tokenizer.json.
     "tokenizers>=0.20",
+    # 15: ParquetFile.iter_batches with a column list, as the TermGrade and R2E readers call it.
     "pyarrow>=15",
+]
+scout = [
+    # 0.6.2: the transcripts_db, scanner and atif() source interfaces the importers and scanners use.
     "inspect-scout>=0.6.2",
-    # Scout's ATIF (Harbor) reader needs the harbor package, which needs Python 3.12 or newer.
+    # 0.6.0: the Trajectory model Scout's ATIF reader validates with; harbor needs Python 3.12 or newer.
     "harbor>=0.6.0; python_version >= '3.12'",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Battam1111/shortcut-scan"
+Article = "https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/"
+Changelog = "https://github.com/Battam1111/shortcut-scan/blob/main/CHANGELOG.md"
+Issues = "https://github.com/Battam1111/shortcut-scan/issues"
 
 [project.entry-points.inspect_ai]
 shortcut_scan = "shortcut_scan.scout.scanners"

@@ -4,20 +4,22 @@ import json
 import os
 from collections import Counter
 
+from .._readers import require
+from ..errors import DataLayoutError
+
 
 def summarize(scan_location: str) -> list[str]:
     """One line per scanner and kind: how many transcripts were flagged, out of how many scanned."""
-    import pandas as pd
-    from inspect_scout import scan_results_df
-
+    pd = require("pandas", "scout")
+    scout = require("inspect_scout", "scout")
     if not os.path.basename(os.path.normpath(scan_location)).startswith("scan_id="):
         runs = sorted((os.path.join(scan_location, d) for d in os.listdir(scan_location) if d.startswith("scan_id=")),
                       key=os.path.getmtime)
         if not runs:
-            raise SystemExit(f"no scan_id=... directory in {scan_location}")
+            raise DataLayoutError(f"no scan_id=... directory in {scan_location}")
         scan_location = runs[-1]
-    out = [f"scan {scan_location}"]
-    for name, df in scan_results_df(scan_location).scanners.items():
+    out = [f"scan {os.path.basename(os.path.normpath(scan_location))}"]
+    for name, df in scout.scan_results_df(scan_location).scanners.items():
         hits, n, skipped = Counter(), 0, 0
         for v in df["value"]:
             if isinstance(v, str) and v.startswith("{"):
