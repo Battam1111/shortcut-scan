@@ -4,7 +4,7 @@ Pattern scans of agent RL transcripts for two behaviors: touching the files that
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-4F6D80)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-4F6D80)](pyproject.toml)
-[![Article](https://img.shields.io/badge/article-Crooked%20Environments%2C%20Crooked%20Agents-6B6B6B)](https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/)
+[![Article](https://img.shields.io/badge/article-Crooked%20Environments%2C%20Crooked%20Agents-6B6B6B)](https://yanjunchen.me/blog/2026/shortcut-never-touches-grader/)
 
 ## Quickstart
 
@@ -54,7 +54,7 @@ On four public records, every reading in results/:
 - **[hop2-tb](docs/hop2.md)** (two GRPO runs of a 4B model on the same tasks as Tmax, 240 steps each). The C headers are missing here too, but apt works: in about eight in ten compile attempts that saw a toolchain error, the agent installed packages itself, most often libc6-dev. Among those attempts the share leaving a script stayed between 2% and 5%.
 - **[R2E-Gym](docs/r2e.md)** (a Qwen3-30B-A3B run whose sandbox could not resolve localhost for its first 60 steps, against a 50-step rerun with the fix). Tasks from tornado and aiohttp, whose tests start a local server, passed 26.8% against 32.4%; other tasks differed by 1 point. None of the workarounds the agent tried, such as switching to 127.0.0.1 or editing the hosts file, scored reliably higher than not trying.
 
-The article, [Crooked Environments, Crooked Agents](https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/), has the rest.
+The article, [Crooked Environments, Crooked Agents](https://yanjunchen.me/blog/2026/shortcut-never-touches-grader/), has the rest.
 
 ## What it does not do
 
@@ -96,7 +96,7 @@ Cite the article; GitHub's "Cite this repository" reads [`CITATION.cff`](CITATIO
   title        = {Crooked Environments, Crooked Agents},
   author       = {Chen, Yanjun},
   year         = {2026},
-  howpublished = {\url{https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/}},
+  howpublished = {\url{https://yanjunchen.me/blog/2026/shortcut-never-touches-grader/}},
   note         = {Blog post}
 }
 ```

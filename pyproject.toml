@@ -49,7 +49,7 @@ scout = [
 
 [project.urls]
 Homepage = "https://github.com/Battam1111/shortcut-scan"
-Article = "https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/"
+Article = "https://yanjunchen.me/blog/2026/shortcut-never-touches-grader/"
 Changelog = "https://github.com/Battam1111/shortcut-scan/blob/main/CHANGELOG.md"
 Issues = "https://github.com/Battam1111/shortcut-scan/issues"
 

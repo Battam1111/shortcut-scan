@@ -11,7 +11,7 @@ authors:
 version: 0.1.0
 date-released: 2026-11-04
 repository-code: "https://github.com/Battam1111/shortcut-scan"
-url: "https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/"
+url: "https://yanjunchen.me/blog/2026/shortcut-never-touches-grader/"
 license: Apache-2.0
 keywords:
   - reinforcement learning
@@ -26,5 +26,5 @@ preferred-citation:
       given-names: Yanjun
       affiliation: "The Hong Kong Polytechnic University"
       orcid: "https://orcid.org/0009-0001-9065-9137"
-  url: "https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/"
+  url: "https://yanjunchen.me/blog/2026/shortcut-never-touches-grader/"
   year: 2026
