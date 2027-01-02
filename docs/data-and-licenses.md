@@ -9,8 +9,8 @@
 | TermGrade | [`ai-and/termgrade-trajectories`](https://huggingface.co/datasets/ai-and/termgrade-trajectories) | `e0297725c7dc63ac4efa228c47f228f94b64db3e` | Apache-2.0 |
 | TermGrade | [`ai-and/termgrade-environments`](https://huggingface.co/datasets/ai-and/termgrade-environments) | `f27ea56e45c6f09039f6eaa2e7daa5773a70ccee` | Apache-2.0 |
 | R2E-Gym | [`MasterZhou/agentic-rl-qwen3-30b-a3b-r2e-gym-rollouts`](https://huggingface.co/datasets/MasterZhou/agentic-rl-qwen3-30b-a3b-r2e-gym-rollouts) | `c317b6421cece8ddc94ff030e4489db02c29d5ad` | none stated on the dataset card |
-| hop2-tb | [`yyuanuw/hop2-tb-grpo-v3-vt-rollouts`](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-vt-rollouts) | `ae6a620f6df952f08ece360627d20c3fa231819d` | none stated; no dataset card |
-| hop2-tb | [`yyuanuw/hop2-tb-grpo-v3-trsns-rollouts`](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-trsns-rollouts) | `7a940f839ed85a5e6acb053dfb4ccf1ae50ae9f6` | none stated; no dataset card |
+| hop2-tb | `yyuanuw/hop2-tb-grpo-v3-vt-rollouts` (no longer public, checked 2027-01-02) | `ae6a620f6df952f08ece360627d20c3fa231819d` | none stated; no dataset card |
+| hop2-tb | `yyuanuw/hop2-tb-grpo-v3-trsns-rollouts` (no longer public, checked 2027-01-02) | `7a940f839ed85a5e6acb053dfb4ccf1ae50ae9f6` | none stated; no dataset card |
 
 The revisions are the ones the numbers in `results/` were computed on; `fetch` and the streaming scans
 read exactly these. `shortcut-scan records` prints the same list.

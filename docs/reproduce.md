@@ -61,6 +61,9 @@ sorted order, so the report does not depend on the row order of `sessions.tsv`.
 
 ## hop2-tb
 
+These two datasets are no longer public on Hugging Face (checked 2027-01-02), so this part can be run again only
+by someone who holds a copy.
+
 ```bash
 shortcut-scan scan hop2 --dataset yyuanuw/hop2-tb-grpo-v3-vt-rollouts --tasks work/tmax/tasks.zip --out work/hop2-vt --jobs 2
 shortcut-scan scan hop2 --dataset yyuanuw/hop2-tb-grpo-v3-trsns-rollouts --tasks work/tmax/tasks.zip --out work/hop2-trsns --jobs 2

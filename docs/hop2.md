@@ -2,8 +2,12 @@
 
 # hop2-tb: a defect the agent can repair
 
-[`yyuanuw/hop2-tb-grpo-v3-vt-rollouts`](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-vt-rollouts)
-and [`yyuanuw/hop2-tb-grpo-v3-trsns-rollouts`](https://huggingface.co/datasets/yyuanuw/hop2-tb-grpo-v3-trsns-rollouts)
+> **Neither dataset is public on Hugging Face any more** (checked 2027-01-02). The commands below need a copy
+> of your own, in the layout `scan --data` reads. What the two runs gave is in
+> [`results/hop2_vt_report.txt`](../results/hop2_vt_report.txt) and
+> [`results/hop2_trsns_report.txt`](../results/hop2_trsns_report.txt).
+
+The datasets `yyuanuw/hop2-tb-grpo-v3-vt-rollouts` and `yyuanuw/hop2-tb-grpo-v3-trsns-rollouts`
 hold every attempt of two GRPO runs of `hamishivi/Qwen3.5-4B` (open-instruct) on the TMax-15K tasks, the
 same task set as [Tmax](tmax.md), 240 training steps each (`step_00000.jsonl` to `step_00239.jsonl`).
 They differ in the agent harness: `vt` and `terminus2`, as each dataset's `meta.json` records. An attempt
